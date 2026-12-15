@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>岁时 · Yearleaf · 一叶知时</title>
+  <desc>叶脉是指针，日出与叶片记录时光。</desc>
+  <defs>
+    <linearGradient id="paper" x1="0.44" y1="0" x2="0.56" y2="1">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="0.5" stop-color="#FFF8E9"/>
+      <stop offset="1" stop-color="#F1E4CE"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="1" y1="0" x2="0.06" y2="1">
+      <stop offset="0" stop-color="#48B89B"/>
+      <stop offset="0.5" stop-color="#13846F"/>
+      <stop offset="1" stop-color="#074D48"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0.42" y1="0" x2="0.62" y2="1">
+      <stop offset="0" stop-color="#FF9D58"/>
+      <stop offset="1" stop-color="#EF5538"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="1" y1="0.08" x2="0.3" y2="0.95">
+      <stop offset="0" stop-color="#108F7A"/>
+      <stop offset="0.5" stop-color="#046C61"/>
+      <stop offset="1" stop-color="#094743"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
+      <stop offset=".32" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset=".72" stop-color="#021C18" stop-opacity="0"/>
+      <stop offset="1" stop-color="#031D22" stop-opacity=".22"/>
+    </linearGradient>
+    <!-- 单色菜单栏、通知和主题图标，在 24 × 24 坐标中单独调整线宽。 -->
+    <path id="monochrome" fill-rule="evenodd" d="M5.1 1.32 A2.75 2.75 0 1 0 5.1 6.82 A2.75 2.75 0 1 0 5.1 1.32 Z M21.34 1.64 Q22.35 .93 22.55 2.23 C23.34 12.6 20.15 20.5 12.4 21.15 Q8.33 21.48 5.8 19.96 L3.3 22.46 Q2.38 23.35 1.56 22.47 Q.73 21.62 1.59 20.71 L4.1 18.2 C1.67 13.62 4.64 8.95 9.8 6.93 C13.77 5.34 18.26 5.1 21.34 1.64 Z M8.42 9.85 C7.1 8.92 5.72 10.95 7.06 11.91 L11.04 14.83 Q11.97 15.55 12.81 14.72 L18.05 9.47 C19.16 8.33 17.43 6.53 16.25 7.73 L11.75 12.24 Z"/>
+  </defs>
+  <!-- 背景、前景、边缘分别供桌面和自适应图标复用。 -->
+  <g id="background" data-flat="#FBF5E8">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#paper)"/>
+  </g>
+  <g id="foreground">
+    <circle id="sun-disc" cx="323" cy="298" r="75" fill="url(#sun)"/>
+    <path fill="url(#jade)" d="M778 222 Q801 213 805 240 C826 536 750 751 528 775 C448 783 384 769 334 734 L254 812 Q238 828 222 813 Q206 797 222 779 L303 699 C231 571 302 427 454 366 C573 318 679 323 778 222Z"/>
+    <path fill="url(#dark)" d="M779 236 C663 450 545 489 429 590 C378 634 327 695 303 699 L222 779 Q206 797 222 813 Q238 828 254 812 L334 734 C384 769 448 783 528 775 C750 751 826 536 805 240 Q801 213 779 236Z"/>
+    <path id="hands" d="M385 476 L504 559 L661 403" stroke="#FFFAE9" stroke-width="48" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="504" cy="559" r="36" fill="#FFFAE9"/>
+  </g>
+  <g id="finish">
+    <rect x="103" y="103" width="818" height="818" rx="183" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  </g>
+</svg>

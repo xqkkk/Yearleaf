@@ -1,0 +1,167 @@
+/* 偏好：固定栏目和保存区，只有当前分组的内容滚动。 */
+html[data-app-theme] #menuDropdown{
+  --settings-width:min(704px,calc(100vw - 76px));
+  width:var(--settings-width);padding:0;top:calc(100% + 10px);right:0;
+  height:min(664px,var(--menu-available-height,calc(100dvh - 100px)));
+  max-height:var(--menu-available-height,calc(100dvh - 100px));overflow:hidden;
+  grid-template-columns:154px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  border:1px solid var(--ui-border);border-radius:18px;box-shadow:var(--ui-pop-shadow);
+  background:var(--ui-panel);backdrop-filter:none;color:var(--ink);text-align:left;
+}
+html[data-app-theme] #menuDropdown:is(.show,.is-leaving){display:grid}
+html[data-app-theme] .app-topbar:has(.window-controls:not([hidden])) #menuDropdown{
+ width:min(704px,calc(100vw - 142px));
+}
+#menuDropdown .menu-header{
+  grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;
+  padding:13px 18px 13px 22px;border-bottom:1px solid var(--ui-border);margin:0;
+}
+#menuDropdown .menu-header h3,#settingsSheet .settings-menu-header .sheet-title{
+  margin:0;font:650 19px/1.45 var(--ui-type);letter-spacing:-.015em;color:var(--ink)
+}
+#menuDropdown .menu-eyebrow{display:none}
+html[data-app-theme] :is(#menuDropdown .menu-close,#settingsCloseBtn){
+  width:34px;height:34px;display:grid;place-content:center;border-radius:9px;background:var(--ui-inset);
+  color:var(--ink-soft);border:none;box-shadow:none;
+}
+#menuDropdown .menu-close svg{width:18px;height:18px}
+#menuDropdown .menu-tabs{
+  grid-column:1;grid-row:2/4;position:static;
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;
+  overflow:auto;min-width:0;min-height:0;margin:0;padding:14px 10px;
+  border-radius:0;border-right:1px solid var(--ui-border);box-shadow:none;background:var(--ui-inset);
+}
+html[data-app-theme] #menuDropdown .menu-tab,
+html[data-app-theme] #settingsMenuTabs button{
+  display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto;min-width:0;
+  min-height:40px;padding:8px 12px;border:0;border-radius:9px;
+  font:530 14px/1.4 var(--ui-type);color:var(--ink-mid);text-align:left;
+  white-space:normal;background:transparent;box-shadow:none;transition:background var(--ui-speed);
+}
+:is(#menuDropdown .menu-tabs,#settingsMenuTabs) .ss-icon{width:17px;height:17px}
+html[data-app-theme] #menuDropdown .menu-tab:hover{background:var(--ui-hover)}
+html[data-app-theme] :is(#menuDropdown .menu-tab,#settingsMenuTabs button)[aria-selected=true]{
+  background:var(--ui-tint);color:var(--accent-strong);font-weight:650;
+}
+#menuDropdown .menu-panel:not([hidden]){
+  display:block;grid-row:2;grid-column:2;min-height:0;min-width:0;
+  overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain;
+  padding:12px 22px 22px;scroll-padding-block:16px;line-height:1.55;
+}
+#menuDropdown .menu-panel.has-sync-overview:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+#menuDropdown .menu-panel.has-sync-overview>*{flex:none}
+#menuDropdown .menu-settings-footer{
+  grid-column:2;grid-row:3;position:static;border-top:1px solid var(--ui-border);
+  padding:12px 22px;min-height:0;box-shadow:none;background:var(--ui-panel);
+}
+#menuDropdown .menu-panel :is(.menu-group,.jls-section,.chronicle-font-settings,.chronicle-theme-picker){
+  border-color:var(--ui-border);padding-block:16px;
+}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) :is(.menu-group-title,.menu-section-title,.jls-section h3,.chronicle-theme-heading h3,.chronicle-font-settings h3,.settings-fields h3,.settings-section h3){
+  color:var(--ink);font:650 15px/1.5 var(--ui-type);margin:0 0 8px;letter-spacing:0;
+}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) :is(.settings-hint,.opacity-hint,.menu-note,.menu-help,.jls-note,.menu-footer,.chronicle-theme-hint,.chronicle-font-hint){
+  font-size:12px;line-height:1.6;color:var(--ink-soft);
+}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) :is(input:not([type=checkbox],[type=range],[type=radio]),select,textarea){
+  min-width:0;border:1px solid var(--ui-border);background:var(--ui-card);color:var(--ink);
+  border-radius:var(--ui-control);box-shadow:none;
+}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) :is(input:not([type=checkbox],[type=range],[type=radio]),select,textarea):focus-visible{
+  border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--ui-ring);
+}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) :is(.jls-button.primary,.primary-btn,.sync-main-button){
+  padding:9px 17px;border:0;border-radius:var(--ui-control);background:var(--accent);
+  font-weight:620;line-height:1.45;color:var(--on-accent);
+}
+#menuDropdown .menu-panel .jls-field{margin:12px 0}
+#menuDropdown .chronicle-font-row{font-size:13px}
+#menuDropdown .chronicle-font-grid{gap:6px}
+#menuDropdown .menu-panel input[type=range],#settingsSheet input[type=range]{accent-color:var(--accent);cursor:pointer}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) .chronicle-theme-choice{
+ border:1px solid var(--ui-border);padding:5px;background:var(--ui-card);
+ border-radius:12px;transition:box-shadow var(--ui-speed),border-color var(--ui-speed);
+}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) .chronicle-theme-choice.is-selected{
+ border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);
+}
+.chronicle-theme-choice .chronicle-theme-preview{height:60px;border-radius:8px;isolation:isolate}
+.chronicle-theme-preview .chronicle-theme-preview-bar{width:19%;height:4px;left:8px;top:8px;border-radius:4px}
+.chronicle-theme-preview-bar::after{content:'';position:absolute;left:calc(100% + 5px);width:60%;height:4px;background:var(--preview-ink);opacity:.2;border-radius:4px}
+.chronicle-theme-preview .chronicle-theme-preview-sheet{top:17px;bottom:6px;left:6px;right:6px;border-radius:5px;padding:8px 8px 8px 38%;overflow:hidden}
+.chronicle-theme-preview-sheet::before{content:'';position:absolute;left:0;top:0;bottom:0;width:29%;background:color-mix(in srgb,var(--preview-accent) 12%,transparent);border-right:1px solid #80808012}
+.chronicle-theme-choice .chronicle-theme-caption{padding:8px 5px 5px;gap:3px}
+.chronicle-theme-choice .chronicle-theme-check{color:var(--on-accent);background:var(--accent)}
+.chronicle-theme-choice .chronicle-theme-name{font-weight:620}
+.chronicle-theme-choice .chronicle-theme-note{font-size:11px}
+#menuDropdown .menu-panel .menu-action{min-height:42px}
+#menuDropdown .menu-action-label{line-height:1.55}
+#menuDropdown .menu-panel .menu-action-icon{color:var(--ink-soft)}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) .sync-overview{background:var(--ui-inset);border:none;padding:18px;border-radius:14px}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) .sync-overview-heading h3{font-size:18px;font-weight:650;margin:0}
+html[data-app-theme] :is(#menuDropdown,#settingsSheet) .sync-setting-fold{background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:11px}
+html[data-app-theme] #settingsSheet.settings-menu-sheet{
+  border:0;border-radius:22px 22px 0 0;color:var(--ink);background:var(--ui-panel);
+  /* 安卓 WebView 的大面积投影会在遮罩上重复绘制页签。用遮罩本身区分前后层。 */
+  padding-top:14px;gap:12px;box-shadow:none
+}
+html[data-app-theme] #settingsMenuTabs{
+ padding:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--ui-inset);border-radius:13px;
+}
+html[data-app-theme] #settingsMenuTabs button{justify-content:center;gap:6px;padding:6px 4px;font-size:13px;min-height:40px}
+html[data-app-theme] #settingsMenuTabs button[aria-selected=true]{
+  background:var(--ui-card);color:var(--accent-strong);font-weight:640;box-shadow:0 1px 4px #17291d14;
+}
+#settingsSheet .settings-menu-content{scrollbar-width:thin}
+#settingsSheet .settings-fields>.field{gap:8px}
+#settingsSheet .settings-fields .ghost-btn{border-radius:var(--ui-control)}
+#settingsSheet .settings-fields :is(.feature-toggle,.journal-check){cursor:pointer}
+@media(min-width:680px){
+ html[data-app-theme] #settingsSheet.settings-menu-sheet{border-radius:20px;padding-top:19px}
+ html[data-app-theme] #settingsMenuTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:820px){
+ html[data-app-theme] #menuDropdown,html[data-app-theme] .app-topbar:has(.window-controls:not([hidden])) #menuDropdown{
+   width:calc(100vw - 78px);max-width:620px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto
+ }
+ html[data-app-theme] .app-topbar:has(.window-controls:not([hidden])) #menuDropdown{right:-74px}
+ #menuDropdown .menu-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;grid-row:2;grid-column:1;border:0;margin:0 14px 4px;padding:3px;border-radius:11px}
+ html[data-app-theme] #menuDropdown .menu-tab{font-size:12px;gap:5px;min-height:34px;justify-content:center;padding:6px 2px;text-align:center}
+ #menuDropdown .menu-panel:not([hidden]){grid-row:3;grid-column:1;padding-inline:19px}
+ #menuDropdown .menu-settings-footer{grid-row:4;grid-column:1;padding:10px 16px}
+ #menuDropdown .menu-header{padding:10px 14px;border:none}
+}
+@media(max-width:620px){
+ #menuDropdown .menu-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #menuDropdown .chronicle-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-app-theme][lang|=en] :is(#menuDropdown .menu-tab,#settingsMenuTabs button) .ss-icon{display:none}
+}
+@media(max-height:480px){
+ #menuDropdown .menu-header{padding-block:4px}
+ #menuDropdown .menu-header h3,#settingsSheet .settings-menu-header .sheet-title{font-size:16px}
+ html[data-app-theme] #settingsSheet.settings-menu-sheet{gap:6px;padding-top:6px}
+ #settingsMenuTabs .ss-icon{display:none}
+}
+
+/* 偏好页中布尔项使用统一的开关，仍为可用空格键切换的原生复选框。 */
+html[data-app-theme] :is(#settingsSheet,#menuDropdown) :is(.feature-option,.feature-toggle,.jls-check,.journal-field) input[type=checkbox]{
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;display:inline-block;
+ width:34px;min-width:34px;max-width:34px;flex:0 0 34px;
+ height:20px;min-height:20px;max-height:20px;background:var(--line-strong);
+ border:0;border-radius:99px;padding:0;margin:0;cursor:pointer;vertical-align:middle;
+ transition:background-color var(--ui-speed);
+}
+html[data-app-theme] :is(#settingsSheet,#menuDropdown) :is(.feature-option,.feature-toggle,.jls-check,.journal-field) input[type=checkbox]::before{
+ content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;
+ background:#fff;border-radius:50%;box-shadow:0 1px 3px #10281e30;transition:transform var(--ui-speed)
+}
+html[data-app-theme] :is(#settingsSheet,#menuDropdown) :is(.feature-option,.feature-toggle,.jls-check,.journal-field) input[type=checkbox]:checked{background:var(--accent)}
+html[data-app-theme] :is(#settingsSheet,#menuDropdown) :is(.feature-option,.feature-toggle,.jls-check,.journal-field) input[type=checkbox]:checked::before{transform:translateX(14px);background:var(--on-accent)}
+html[data-app-theme] :is(#settingsSheet,#menuDropdown) :is(.feature-option,.feature-toggle,.jls-check,.journal-field) input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
+#menuDropdown .feature-option{padding:10px 0;align-items:center;justify-content:space-between}
+#menuDropdown .feature-option>input{order:1}
+#menuDropdown .jls-check{align-items:center}
+#settingsSheet .feature-toggle{padding-block:9px;min-height:55px}
+#settingsSheet .feature-toggle span{min-width:0}
+#settingsSheet .feature-toggle strong{font-weight:580}
+#settingsSheet .feature-toggle small{color:var(--ink-soft)}

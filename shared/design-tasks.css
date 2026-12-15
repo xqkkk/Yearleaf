@@ -1,0 +1,322 @@
+/* 收起侧栏后，范围和筛选移到清单上方。 */
+#tasksWorkspace,#paneTodo,.task-editor-dialog{
+  --task-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.6 10.4 3.1 3.1 7.5-7.6'/%3E%3C/svg%3E");
+}
+html[data-app-theme] #tasksWorkspace{
+  flex-direction:row;gap:0;padding:0;background:var(--ui-panel);border:0;
+  border-radius:var(--ui-radius);box-shadow:var(--ui-shadow);overflow:hidden;
+}
+#tasksWorkspace .task-workspace-header{
+  flex:0 0 clamp(211px,17vw,242px);display:flex;flex-direction:column;align-items:stretch;
+  justify-content:flex-start;flex-wrap:nowrap;gap:16px;min-width:0;min-height:0;overflow:auto;padding:18px 16px;
+  background:color-mix(in srgb,var(--ui-inset) 70%,var(--ui-panel));border-right:1px solid var(--ui-border);
+}
+#tasksWorkspace .task-workspace-controls{justify-content:flex-start;align-items:center;gap:12px;flex-wrap:nowrap}
+.task-sidebar-toggle{
+  display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;
+  border:0;color:var(--ink-mid);background:transparent;border-radius:var(--ui-control);cursor:pointer
+}
+.task-sidebar-toggle:hover,.task-sidebar-toggle[aria-expanded=true]{color:var(--accent-strong);background:var(--ui-tint)}
+.task-sidebar-toggle::before{
+  content:'';width:21px;height:21px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='16' rx='3'/%3E%3Cpath d='M9 4v16m4-11 3 3-3 3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.task-sidebar-toggle[aria-expanded=true]::before{transform:scaleX(-1)}
+#tasksWorkspace .task-inline-tools{display:flex;align-items:center;flex:1;min-width:0;gap:14px;flex-wrap:wrap}
+#tasksWorkspace .task-inline-tools .task-workspace-table{margin-left:auto;min-width:0;width:clamp(126px,16vw,200px);font-size:13px;font-weight:540}
+#tasksWorkspace .task-inline-tools .task-workspace-filters{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px}
+#tasksWorkspace .task-inline-tools .task-filter{min-height:36px;gap:6px;padding:6px 10px;font-size:13px}
+#tasksWorkspace .task-inline-tools .task-filter::before{width:15px;height:15px}
+#tasksWorkspace .task-workspace-table{width:100%;max-width:100%;font:610 14px/1.35 var(--ui-type);padding:8px 10px;border-color:var(--ui-border);background-color:var(--ui-panel);border-radius:var(--ui-control);cursor:pointer}
+html[data-app-theme] :is(#tasksWorkspace .task-workspace-tabs,#paneTodo .todo-tabs){
+  display:flex;flex-wrap:nowrap;align-items:center;gap:2px;padding:3px;min-width:0;
+  border-radius:10px;border:0;background:var(--surface-sunken);
+}
+html[data-app-theme] :is(#tasksWorkspace .task-workspace-tabs button,#paneTodo .todo-tabs button){
+  display:flex;align-items:center;justify-content:center;flex:1;min-width:0;
+  background:none;color:var(--ink-soft);padding:6px 8px;border:none;min-height:32px;
+  border-radius:8px;font:540 13px/1.25 var(--ui-type);box-shadow:none;white-space:nowrap;cursor:pointer;
+}
+html[data-app-theme] :is(#tasksWorkspace .task-workspace-tabs button,#paneTodo .todo-tabs button).active{
+  background:var(--ui-card);color:var(--accent-strong);font-weight:650;box-shadow:0 1px 4px #14231f14;
+}
+#tasksWorkspace .task-workspace-filters{gap:4px;display:flex;flex-direction:column;align-items:stretch}
+#tasksWorkspace .task-filter{
+  display:flex;align-items:center;gap:10px;min-height:40px;border:0;padding:6px 12px;
+  font:500 14px/1.4 var(--ui-type);color:var(--ink-mid);background:transparent;border-radius:9px;
+}
+#tasksWorkspace .task-filter:hover{background:var(--ui-hover)}
+#tasksWorkspace .task-filter.active{color:var(--accent-strong);background:var(--ui-tint);font-weight:650}
+.task-filter-count{margin-left:auto;min-width:1em;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-soft)}
+#tasksWorkspace .task-filter.active .task-filter-count{color:var(--accent-strong);font-weight:650}
+.task-filter::before,.task-due::before,.task-date-prompt::before{
+  content:'';display:inline-block;flex:none;vertical-align:middle;width:17px;height:17px;
+  background:currentColor;mask:var(--task-mark) center/contain no-repeat;
+}
+.task-filter[data-filter="all"]{--task-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h12M9 12h12M9 18h12M3 5l1.3 1.5 2-3M3 11l1.3 1.5 2-3M3 17l1.3 1.5 2-3'/%3E%3C/svg%3E")}
+.task-filter[data-filter="urgent"]{--task-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2 4 14h7l-1 8 10-13h-7Z'/%3E%3C/svg%3E")}
+.task-filter[data-filter="important"]{--task-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m12 2 3.1 6.3 7 1-5 5 1.1 7-6.2-3.4-6.2 3.4 1.2-7-5.1-5 7-1Z'/%3E%3C/svg%3E")}
+.task-due,.task-date-prompt,.task-filter:is([data-filter="upcoming"],[data-filter="overdue"]){--task-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4m8-4v4M3 10h18'/%3E%3C/svg%3E")}
+.task-filter:is([data-filter="urgent"],[data-filter="overdue"])::before{color:var(--danger)}
+.task-filter[data-filter="important"]::before{color:var(--warn)}
+.task-sheet{
+ display:flex;flex-direction:column;gap:16px;flex:1;min-width:0;min-height:0;overflow:auto;
+ padding:20px clamp(18px,2.4vw,42px) 12px;
+}
+.task-sheet-title{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.025em;font-weight:660;color:var(--ink);line-height:1.45;margin:0}
+.task-result-count{font-size:15px;letter-spacing:0;font-weight:530;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+html[data-app-theme] #todoInput:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--ui-ring)}
+.task-query-filter{min-width:0;flex:none}
+.task-query-filter[hidden],.task-query-filter input[hidden]{display:none!important}
+.task-query-clear{
+ display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:4px 10px;min-height:32px;
+ border:0;background:var(--ui-tint);color:var(--accent-strong);font:540 13px/1.35 var(--ui-type);border-radius:9px;cursor:pointer
+}
+.task-query-clear::after{content:'×';font-size:18px;line-height:1}
+.task-query-clear span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#paneTodo .task-query-filter{margin-bottom:6px}
+#paneTodo .task-query-clear{min-height:40px}
+#tasksWorkspace .task-workspace-add{
+  position:relative;grid-template-columns:minmax(100px,1fr) auto auto auto;
+  padding:7px;gap:6px;border:1px solid var(--ui-border);border-radius:12px;
+  background:var(--ui-card);box-shadow:var(--ui-shadow);transition:border-color var(--ui-speed),box-shadow var(--ui-speed);
+}
+#tasksWorkspace .task-workspace-add.is-all-calendars{grid-template-columns:minmax(100px,1fr) auto auto auto auto}
+#tasksWorkspace .task-workspace-add:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ui-ring)}
+html[data-app-theme] #tasksWorkspace .task-workspace-add :is(input,select){
+  border:none;box-shadow:none;min-height:36px;border-radius:7px;color:var(--ink-mid);
+  background-color:var(--ui-inset);padding:5px 8px;width:100%;font-size:13px;
+}
+html[data-app-theme] #tasksWorkspace .task-workspace-add :is(input,select):focus-visible{outline:2px solid var(--accent-line);outline-offset:0}
+html[data-app-theme] #tasksWorkspace .task-workspace-add #taskDraftText{
+ background:transparent;outline:none;min-width:0;color:var(--ink);padding-left:9px;
+ font-size:var(--chronicle-editor-font-size,16px);line-height:1.4;
+}
+.task-target-picker{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;justify-self:end;
+  min-height:36px;padding:0 8px;border-radius:8px;cursor:pointer;background:var(--ui-inset);color:var(--ink-mid)
+}
+.task-target-picker::before,.task-target-picker::after{content:'';flex:none;display:block}
+.task-target-picker::before{
+  width:17px;height:17px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='3' width='14' height='14' rx='2'/%3E%3Cpath d='M3 7v12a2 2 0 0 0 2 2h12M11 8h6m-6 4h3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.task-target-picker::after{width:5px;height:5px;transform:rotate(45deg);margin:0 2px 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0}
+.task-target-picker[data-missing=true]{color:var(--danger);box-shadow:inset 0 0 0 1px currentColor}
+.task-target-picker:hover,.task-target-picker:focus-within{color:var(--accent-strong);background:var(--ui-tint)}
+.task-target-picker:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.task-target-name:not(:empty){font:510 13px/1.4 var(--ui-type);margin-left:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(65px,7vw,100px)}
+#tasksWorkspace #taskDraftTable{position:absolute;inset:0;min-width:0;height:100%;width:100%;opacity:0;cursor:pointer}
+.task-date-box{display:flex;position:relative;width:130px;min-width:0;cursor:pointer;align-items:center}
+.task-date-prompt{display:none;gap:6px;align-items:center;justify-content:center;color:var(--ink-mid);font-size:13px;white-space:nowrap}
+.task-date-prompt::before{width:15px;height:15px}
+.task-date-box[data-filled=false]:not(:focus-within) .task-date-prompt{display:flex;padding:0 9px;position:absolute;inset:0;pointer-events:none}
+#tasksWorkspace .task-date-box[data-filled=false]:not(:focus-within){background:var(--ui-inset);border-radius:8px}
+#tasksWorkspace .task-date-box[data-filled=false]:not(:focus-within) input{opacity:0;cursor:pointer}
+.task-date-box[data-filled=false]:not(:focus-within) input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#tasksWorkspace .task-workspace-add :is(.task-primary,.task-add-details){min-height:36px;padding:0 13px;font-size:13px;border-radius:8px}
+#tasksWorkspace .task-add-details{background:none;color:var(--ink-mid);font-weight:500}
+#tasksWorkspace .task-add-details:hover{background:var(--ui-hover)}
+#tasksWorkspace .task-workspace-list{margin-inline:-8px;padding-inline:8px;scrollbar-width:thin;scrollbar-gutter:auto}
+html[data-app-theme] #tasksWorkspace .task-workspace-row{
+ border-bottom:1px solid color-mix(in srgb,var(--ui-border) 75%,transparent);padding-block:9px;gap:10px;
+ border-radius:0;background:transparent;
+}
+html[data-app-theme] #tasksWorkspace .task-workspace-row:hover{background:var(--ui-hover);border-radius:9px}
+#tasksWorkspace .task-workspace-row .task-check,.task-editor-flags input{
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;width:18px;height:18px;
+  border-radius:6px;border:1.5px solid var(--line-strong);background:var(--ui-card);cursor:pointer;
+  display:grid;place-content:center;flex-shrink:0;
+}
+#tasksWorkspace .task-workspace-row .task-check:hover,.task-editor-flags input:hover{border-color:var(--accent);background:var(--ui-tint)}
+#tasksWorkspace .task-workspace-row .task-check:checked,.task-editor-flags input:checked{
+ background:var(--accent);border-color:var(--accent);
+}
+#tasksWorkspace .task-check:checked::after,.task-editor-flags input:checked::after{
+ content:'';width:16px;height:16px;background:var(--on-accent);mask:var(--task-tick) center/contain no-repeat;
+}
+#tasksWorkspace .task-workspace-row .task-title{font-weight:550;letter-spacing:.002em}
+/* 混合来源不另起标签行。限制来源的宽度，长标题仍可完整换行，详情保留完整路径。 */
+:is(#tasksWorkspace,#todoList) .task-title-line{
+  display:flex;align-items:baseline;min-width:0;max-width:100%;gap:9px;
+}
+:is(#tasksWorkspace,#todoList) .task-title-line .task-title-button{flex:0 1 auto;min-width:0;width:auto}
+html[data-app-theme] :is(#tasksWorkspace,#todoList) :is(.task-title-line,.todo-flags) :is(.task-source,.todo-source){
+  flex:none;max-width:min(34%,18em);margin:0;padding:0 0 0 9px;
+  font:500 clamp(11px,calc(var(--chronicle-tasks-font-size) - 3px),14px)/1.2 var(--ui-type);
+  background:none;color:var(--ink-soft);border-left:1px solid var(--line-strong);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:none;
+}
+#todoList .task-title-line{gap:6px;align-items:center}
+#todoList .todo-main:has(.task-notes)>:is(.task-title-line,.todo-text){min-height:28px}
+#todoList .todo-flags{max-width:100%}
+html[data-app-theme] #todoList :is(.task-title-line,.todo-flags) .todo-source{padding-left:6px;max-width:clamp(60px,22vw,128px)}
+html[data-app-theme] #todoList .todo-flags .todo-source{flex-shrink:1;margin-right:3px}
+#tasksWorkspace .task-workspace-meta{gap:6px 9px}
+#tasksWorkspace .task-workspace-meta :is(.task-badge,.task-image-count){
+  margin:0;border:0;border-radius:6px;font:550 11.5px/20px var(--ui-type);padding:0 7px;
+}
+#tasksWorkspace .task-due{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+#tasksWorkspace .task-due::before{width:13px;height:13px}
+#tasksWorkspace .task-notes{margin-top:3px;line-height:1.55}
+html[data-app-theme] #tasksWorkspace .task-workspace-actions button{font-weight:510;background:none;border:0;padding-inline:8px;border-radius:7px}
+#tasksWorkspace .task-workspace-actions button:hover{background:var(--ui-panel)}
+#tasksWorkspace .task-workspace-empty,#paneTodo .empty-state{margin:auto;color:var(--ink-soft);line-height:1.8}
+#tasksWorkspace .task-workspace-empty::before,#paneTodo .empty-state::before{
+  content:'';display:block;margin:0 auto 14px;width:44px;height:44px;border-radius:16px;background:var(--ui-tint);
+  color:var(--accent);background:var(--accent);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M21 12v6a3 3 0 01-3 3H6a3 3 0 01-3-3V6a3 3 0 013-3h9M8 11l4 4 9-10'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+@media(max-width:940px) {
+ html[data-app-theme] #tasksWorkspace{flex-direction:column}
+ #tasksWorkspace .task-workspace-header{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;overflow:visible;
+  padding:14px 18px 0;gap:12px;border:0;background:var(--ui-panel)}
+ #tasksWorkspace .task-inline-tools{gap:8px}
+ #tasksWorkspace .task-inline-tools .task-workspace-filters{order:3;flex-basis:100%}
+ #tasksWorkspace .task-workspace-controls{align-items:flex-start}
+ #tasksWorkspace .task-workspace-table{width:auto;max-width:100%}
+ #tasksWorkspace .task-workspace-filters{flex-direction:row;flex-wrap:wrap;gap:4px;grid-column:1/-1}
+ #tasksWorkspace .task-filter{font-size:12px;gap:5px;padding:4px 9px;min-height:32px}
+ .task-filter-count{font-size:12px}
+ #tasksWorkspace .task-filter::before{width:14px;height:14px}
+ .task-sheet{padding:14px 18px 10px;gap:12px}
+ .task-sheet-title{font-size:18px}
+}
+@media(max-width:680px) {
+ #tasksWorkspace .task-workspace-table{max-width:100%;width:100%}
+ #tasksWorkspace .task-workspace-add,#tasksWorkspace .task-workspace-add.is-all-calendars{display:flex;flex-wrap:wrap;gap:5px}
+ #tasksWorkspace #taskDraftText{flex:1 0 100%}
+ #tasksWorkspace .task-date-box{max-width:100%}
+ #tasksWorkspace .task-workspace-add .task-primary{margin-left:auto}
+ #tasksWorkspace .task-workspace-controls{gap:8px}
+ #tasksWorkspace .task-inline-tools .task-filter{gap:4px;padding-inline:6px}
+ #tasksWorkspace .task-inline-tools .task-workspace-table{flex:1;min-width:72px}
+ #tasksWorkspace .task-inline-tools .task-workspace-tabs button{padding-inline:6px}
+
+}
+@media(max-width:580px) {
+ #tasksWorkspace .task-workspace-row{grid-template-columns:20px minmax(0,1fr)}
+ #tasksWorkspace .task-workspace-actions{grid-column:2;max-width:100%;justify-content:flex-start;flex-wrap:wrap}
+ #tasksWorkspace .task-workspace-row:not(:hover):not(:focus-within) .task-workspace-actions{opacity:1}
+ #tasksWorkspace .task-workspace-row:has(.task-workspace-content > :only-child){align-items:start}
+ #tasksWorkspace .task-workspace-row:has(.task-workspace-content > :only-child) .task-check{margin-top:3px}
+ #tasksWorkspace .task-workspace-header,.task-sheet{padding-inline:12px}
+}
+
+/* 未完成与完成共用同一个清单。复选框的可触区域仍是 40px。 */
+html[data-app-theme] #paneTodo{
+  background:var(--ui-panel);color:var(--ink);border:0;overflow-x:hidden;
+}
+#paneTodo .todo-header{margin-bottom:6px;gap:7px}
+#paneTodo .todo-header .mobile-task-scope{flex:1;min-width:0;grid-template-columns:minmax(0,1fr);margin-bottom:0}
+#paneTodo #todoTableFilter{padding-inline:6px;min-width:0;max-width:100%;text-overflow:ellipsis}
+#paneTodo #todoFilters{max-width:32%}
+#paneTodo #todoFilterSummary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+html[data-app-theme] #paneTodo .todo-tabs{flex:0 0 auto;width:auto;border:0;background:var(--ui-inset);margin-right:auto}
+html[data-app-theme] #paneTodo .todo-tabs button{min-height:34px;padding:6px 9px;font-size:14px;gap:5px}
+#paneTodo .todo-tab[data-count]::after{content:attr(data-count);font-weight:500;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+#paneTodo .todo-tab.active[data-count]::after{color:var(--accent-strong)}
+html[data-app-theme] #paneTodo :is(.mobile-task-scope select,.todo-add>input,.mobile-tools>summary){
+ border:1px solid var(--ui-border);background-color:var(--ui-card);color:var(--ink);border-radius:var(--ui-control);
+}
+#paneTodo #todoFilterSummary{font-size:13px;gap:6px}
+#paneTodo #todoFilterSummary::before{content:'';display:block;width:14px;height:14px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M2 4h14M5 9h8M7 14h4'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-app-theme] #paneTodo .mobile-tools:is([open],:has([data-active=true]))>summary{background:var(--ui-tint);color:var(--accent-strong)}
+#paneTodo .todo-add{margin-bottom:6px}
+html[data-app-theme] #paneTodo #todoInput{background-color:var(--ui-inset);border-color:transparent}
+html[data-app-theme] #paneTodo #todoInput:focus{border-color:var(--accent);background:var(--ui-card)}
+#paneTodo .todo-item{position:relative;border-color:var(--ui-border);background:transparent}
+#paneTodo .todo-item:active{background:var(--ui-hover)}
+#paneTodo .todo-item .todo-text{font-weight:550}
+#paneTodo .todo-item:not(.done) .todo-check::before{background:none;border-color:var(--line-strong)}
+#paneTodo .todo-item.done .todo-check::after{
+ width:17px;height:17px;left:11px;top:11px;mask:var(--task-tick) center/contain no-repeat;
+ background:var(--on-accent);border:0;transform:none;
+}
+#paneTodo .todo-item .todo-date{
+  font-weight:510;color:var(--ink-soft);border-radius:6px;background:var(--ui-inset);font-variant-numeric:tabular-nums;
+}
+#paneTodo .todo-item .todo-del{background:transparent;border:0;color:var(--ink-soft);font-weight:400;font-size:19px}
+#paneTodo #todoFilterPanel .chip{border-radius:8px}
+#paneTodo #todoFilterPanel .chip.active{background:var(--ui-tint);color:var(--accent-strong)}
+#paneTodo .task-notes{color:var(--ink-soft)}
+@media(max-width:380px), (max-width:450px) and (orientation:portrait){
+ html[data-app-theme] #paneTodo .todo-tabs button{font-size:13px;gap:4px;padding-inline:6px}
+ #paneTodo #todoFilterSummary::before{display:none}
+ #paneTodo #todoFilterSummary{font-size:12px}
+ #paneTodo #todoDetailsSummary{max-width:84px}
+}
+@media(min-width:720px){
+ #paneTodo .todo-header .mobile-task-scope{max-width:230px;margin-left:auto}
+ html[data-app-theme] #paneTodo{padding:20px max(24px,calc((100vw - 920px) / 2));gap:5px}
+}
+html[data-app-theme] .task-editor-dialog{
+  max-width:min(738px,calc(100vw - 16px));border:1px solid var(--ui-border);background:var(--ui-panel);
+  box-shadow:var(--ui-pop-shadow);color:var(--ink);border-radius:18px;
+}
+.task-editor-dialog .task-editor-header{align-items:center;padding-block:20px 15px;border-bottom:0}
+.task-editor-dialog .task-editor-header h2{font:650 21px/1.3 var(--ui-type);letter-spacing:-.02em}
+.task-editor-dialog .task-editor-context{margin-top:4px;font-size:12px}
+.task-editor-dialog .task-editor-content{gap:16px;padding-block:4px 22px;scrollbar-width:thin}
+.task-editor-dialog .task-editor-field{gap:7px}
+.task-editor-dialog .task-editor-label{font-size:13px;font-weight:570;color:var(--ink-mid)}
+html[data-app-theme] #taskEditorDialog :is(#taskEditorTitle,#taskEditorDate){
+  box-shadow:none;border:1px solid var(--ui-border);background:var(--ui-inset);
+  border-radius:10px;color:var(--ink);transition:background-color var(--ui-speed),border-color var(--ui-speed);
+}
+html[data-app-theme] #taskEditorDialog :is(#taskEditorTitle,#taskEditorDate):focus-within{
+  outline:none;box-shadow:0 0 0 3px var(--ui-ring);border-color:var(--accent);background:var(--ui-card)
+}
+#taskEditorDialog #taskEditorTitle{min-height:60px;line-height:1.5;padding-block:9px}
+#taskEditorDialog #taskEditorNotes{min-height:160px;height:clamp(164px,25dvh,270px);line-height:1.65}
+#taskEditorDialog #taskEditorDate{min-height:38px;padding:8px 12px}
+#taskEditorDialog .task-editor-close{display:grid;place-items:center;background:var(--ui-inset);font-size:23px;line-height:1}
+#taskEditorDialog .task-editor-footer{padding-block:14px;border-color:var(--ui-border);background:var(--ui-panel)}
+#taskEditorDialog .task-editor-flags{align-items:center;padding-bottom:0;min-height:38px}
+#taskEditorDialog .task-editor-primary{background:var(--accent);color:var(--on-accent);border-color:transparent;border-radius:var(--ui-control);font-weight:600}
+#taskEditorDialog .task-editor-secondary{border-radius:var(--ui-control);background:var(--ui-panel);border-color:var(--ui-border)}
+#taskEditorDialog .task-editor-buttons button{min-height:38px;padding:8px 20px}
+#taskEditorDialog .task-editor-status{line-height:1.4}
+#taskEditorDialog .task-editor-status:empty{display:none}
+#taskEditorDialog .task-editor-add-image{
+  padding:7px 12px;font-size:13px;color:var(--accent-strong);border:1px solid transparent;
+  border-radius:8px;background:var(--ui-tint);font-weight:570;min-height:34px
+}
+#taskEditorDialog .task-editor-add-image::before{content:'+';margin-right:5px;font-weight:500}
+#taskEditorDialog .task-editor-images{align-items:center;display:grid;grid-template-columns:1fr auto}
+#taskEditorDialog .task-editor-image-grid{grid-column:1/-1;grid-row:2}
+#taskEditorDialog .task-editor-add-image{grid-column:2;grid-row:1}
+#taskEditorDialog .task-editor-images-head{justify-content:flex-start;gap:10px}
+@media(max-width:600px){
+ #taskEditorDialog .task-editor-header{padding-block:14px}
+ #taskEditorDialog .task-editor-content{gap:14px;padding-bottom:16px}
+ #taskEditorDialog .task-editor-buttons button{min-height:42px;padding-inline:14px}
+ #taskEditorDialog .task-editor-meta{gap:8px}
+ #taskEditorDialog .task-editor-flags{min-height:40px;gap:14px}
+ #taskEditorDialog .task-editor-flags label{min-height:40px}
+}
+@media(max-height:520px){
+ #taskEditorDialog .task-editor-header{padding-block:10px}
+ #taskEditorDialog .task-editor-header h2{font-size:18px}
+ #taskEditorDialog .task-editor-footer{padding-block:8px}
+}
+
+/* 缩小的英文窗口中让目标和截止日另起一行，输入始终有足够空间。 */
+@media(max-width:810px),(min-width:941px) and (max-width:1030px){
+ html[lang|=en] #tasksWorkspace .task-workspace-add.is-all-calendars{grid-template-columns:minmax(0,1fr) auto auto auto}
+ html[lang|=en] #tasksWorkspace .task-workspace-add.is-all-calendars #taskDraftText{grid-column:1/-1}
+}
+
+/* 待办说明共用正文工具，标题和日期保持单独的结构化输入。 */
+#taskEditorDialog .chronicle-md-editor {min-width:0;--cmd-font-size:var(--chronicle-editor-font-size,18px);--cmd-line-height:1.6;--cmd-min-height:156px;--cmd-max-height:42dvh}
+html[data-app-theme] #taskEditorDialog :is(#taskEditorNotes,#taskEditorNotesFlow,.cmd-panes>.cmd-live) {
+  padding:0; background:transparent; border:0; border-radius:0; box-shadow:none; outline:0;
+}
+html[data-app-theme] #taskEditorDialog :is(#taskEditorNotes,#taskEditorNotesFlow) {padding-block:6px}
+#taskEditorDialog .cmd-panes>.cmd-live{height:clamp(164px,25dvh,270px)}
+#taskEditorDialog .cmd-panes>.cmd-live .cm-content {min-height:100%}
+#taskEditorDialog .cmd-toolbar{margin-bottom:4px}
+#taskEditorDialog .cmd-panes>.cmd-live .cm-scroller{min-height:0}
+.task-notes .task-notes-body.chronicle-markdown {white-space:normal;overflow-wrap:anywhere}

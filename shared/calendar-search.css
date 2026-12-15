@@ -1,0 +1,2 @@
+/* 从展示页、回顾跳到日历时，把那一格框出来一会儿。 */
+.day.review-highlight { outline: 3px solid var(--accent, #7a6144); outline-offset: -3px; }

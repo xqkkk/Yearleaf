@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "岁时 Yearleaf · 一叶知时",
+  "source": "assets/branding/chronicle.svg",
+  "created": "2026-12-15",
+  "origin": "Original vector artwork for 岁时 (Yearleaf), including the full-colour mark and its monochrome outline.",
+  "thirdPartyAssets": [],
+  "license": "MIT",
+  "design": "米白纸面，青绿叶片上的叶脉化作指针，左上角是橙红色的太阳。",
+  "generator": "tools/generate-icons.cjs",
+  "generatedManifest": "assets/branding/generated.json",
+  "platforms": {
+    "macOS": "PNG-backed ICNS with an 824/1024 body and a drop shadow. Transparent black menu bar templates at 18 and 36 pixels.",
+    "Windows": "PNG-backed ICO at 16, 32, 48 and 256 pixels for the existing Electron resource slots. The three smaller sizes also serve as tray icons.",
+    "Android": "Five densities of legacy, round and adaptive icons. Themed and notification vectors share a monochrome path. Eleven splash images use the same paper background."
+  }
+}

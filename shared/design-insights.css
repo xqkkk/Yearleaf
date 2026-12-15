@@ -1,0 +1,510 @@
+/* 时间轴和回顾共用一块实色工作面。图表沿用各应用的身份色，辅助线和选中态跟随主题。 */
+:is(#reviewWorkspace, #mobileReviewContent, .chronicle-usage) {
+  --ins-paper: var(--ui-panel, var(--surface));
+  --ins-tint: var(--ui-tint, var(--accent-soft));
+  --ins-inset: var(--ui-inset, var(--surface-alt));
+  --ins-line: var(--ui-border, var(--line));
+  --ins-hover: var(--ui-hover, var(--surface-alt));
+  --ins-blue: color-mix(in srgb, #527fd3 73%, var(--ink));
+  --ins-amber: color-mix(in srgb, #ce843f 74%, var(--ink));
+  --ins-leaf: color-mix(in srgb, #399171 85%, var(--ink));
+  --ins-muted: color-mix(in srgb, var(--ink-soft) 85%, var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+html[data-app-theme] :is(#usageWorkspace, #reviewWorkspace, #mobileUsageContent, #mobileReviewContent) {
+  box-sizing: border-box;
+  background: var(--ins-paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--ui-radius, 14px);
+}
+html[data-app-theme] :is(#reviewWorkspace, #usageWorkspace) {
+  padding: 18px 22px;
+  box-shadow: var(--ui-shadow);
+}
+
+/* 时间轴 */
+html[data-app-theme] .chronicle-usage {
+  --ut-surface: var(--ins-paper);
+  --ut-alt: var(--ins-inset);
+  --ut-line: var(--ins-line);
+  --ut-ink: var(--ink);
+  --ut-muted: var(--ink-soft);
+  --ut-mid: var(--ins-muted);
+  --ut-sunken: color-mix(in srgb, var(--ink-soft) 12%, var(--ins-paper));
+  --ut-other: color-mix(in srgb, var(--ink-soft) 55%, var(--ins-paper));
+  --ut-accent: var(--accent);
+  --ut-selected: var(--ins-tint);
+  --ut-dot-a: color-mix(in srgb, #188c88 80%, var(--ink));
+  --ut-dot-b: color-mix(in srgb, #7666b2 80%, var(--ink));
+  --ut-dot-l0: 9%;
+  gap: 0;
+}
+html[data-app-theme] :is(#usageWorkspace, #mobileUsageContent) .ut-card {
+  background: var(--ins-paper);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0;
+}
+html[data-app-theme] :is(#usageWorkspace, #mobileUsageContent) .ut-fold:not(.is-open) {
+  padding-block: 12px;
+}
+.chronicle-usage .ut-toolbar {
+  gap: 8px 14px;
+  padding-bottom: 14px;
+  align-items: center;
+}
+.chronicle-usage :is(.ut-datebar, .ut-status, .ut-devices) { min-width: 0; }
+.chronicle-usage :is(.ut-button, .ut-fold-toggle) { box-shadow: none; }
+.chronicle-usage :is(.ut-step, .ut-refresh, .ut-today, .ut-chip, .ut-return) {
+  background: transparent;
+  border: 0;
+  color: var(--ut-mid);
+  border-radius: var(--ui-control, 9px);
+}
+.chronicle-usage .ut-icon-button svg { pointer-events: none; flex: none; }
+.chronicle-usage .ut-today, .chronicle-usage .ut-chip {
+  color: var(--accent-strong);
+  background: var(--ins-tint);
+  font-size: .92em;
+  font-weight: 580;
+}
+.chronicle-usage .ut-date-main { font-weight: 660; letter-spacing: -.015em; }
+.chronicle-usage .ut-date-sub { color: var(--accent-strong); }
+body .chronicle-usage .ut-status { font-variant-numeric: tabular-nums; font-size: clamp(11px, .86em, 16px); }
+.chronicle-usage .ut-datebar { font-size: min(1em, 18px); }
+.chronicle-usage .ut-toolbar .ut-device { min-width: max-content; font-size: min(.92em, 16px); }
+.chronicle-usage .ut-status-dot {
+  width: 6px; height: 6px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ut-ok) 10%, transparent);
+}
+.chronicle-usage .ut-status:not([data-tone="ok"]) .ut-status-dot { box-shadow: none; }
+.chronicle-usage :is(.ut-notice, .ut-message) { margin-block: 0 12px; }
+.chronicle-usage > :is(.ut-summary, .ut-dots, .ut-grid, .ut-detail) { position: relative; }
+.chronicle-usage > :is(.ut-summary, .ut-dots, .ut-grid, .ut-detail)::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 1px;
+  background: var(--ins-line); pointer-events: none;
+}
+.chronicle-usage .ut-fold .ut-fold-name { font-weight: 640; letter-spacing: .005em; }
+.chronicle-usage .ut-fold-chevron { font-size: 1.1em; color: var(--ink-soft); }
+.chronicle-usage .ut-fold-toggle { align-items: center; }
+.chronicle-usage .ut-fold-toggle:focus-visible { outline-offset: 1px; }
+@media (hover: hover) {
+  .chronicle-usage .ut-fold-title:hover .ut-fold-name,
+  .chronicle-usage .ut-fold-title:hover .ut-fold-chevron { color: var(--accent-strong); }
+}
+.chronicle-usage .ut-summary.is-open { align-items: center; gap: 7px 24px; }
+.chronicle-usage .ut-summary.is-open > .ut-card-head { align-self: end; }
+.chronicle-usage .ut-summary.is-open .ut-summary-main { align-self: start; }
+.chronicle-usage .ut-hero { flex-direction: column; gap: 6px; }
+body .chronicle-usage .ut-hero-value {
+  font-size: calc(var(--chronicle-usage-font-size, 14px) * 3);
+  font-weight: 640; line-height: 1.05;
+  letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+}
+body .chronicle-usage .ut-hero-value.is-empty { font-size: 1.7em; }
+.chronicle-usage .ut-hero .ut-unit {
+  color: var(--ins-muted); font-size: .47em; letter-spacing: .005em;
+  font-weight: 520; vertical-align: .04em;
+}
+.chronicle-usage .ut-hero-delta { line-height: 1.6; font-size: .88em; color: var(--ink-soft); }
+.chronicle-usage .ut-hero-delta::before { color: var(--accent); opacity: .9; }
+.chronicle-usage .ut-change { display: inline-block; color: var(--ins-muted); }
+.chronicle-usage .ut-week .ut-week-day { border-radius: 7px; }
+.chronicle-usage .ut-week-bar { background: var(--ut-sunken); border-radius: 4px; }
+.chronicle-usage .ut-week-day.is-future .ut-week-bar { background: transparent; }
+.chronicle-usage .ut-week-day:not([aria-pressed="true"]) .ut-week-fill {
+  background: color-mix(in srgb, var(--accent) 42%, var(--ins-inset));
+}
+.chronicle-usage .ut-week-average { border-color: var(--accent-strong); opacity: .68; }
+.chronicle-usage .ut-week-step svg { width: 15px; height: 15px; }
+/* 两枚翻周按钮的热区向外多出 20px，给手指留出空间，同时不引入横向滚动。 */
+#mobileUsageContent .ut-summary > .ut-week { margin-inline: 6px; }
+.chronicle-usage .ut-ribbon-wrap { margin-top: 10px; }
+.chronicle-usage :is(.ut-strip, .ut-ribbon) { border-radius: 6px; }
+.chronicle-usage .ut-ribbon {
+  background-color: var(--ut-sunken);
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--ink-soft) 10%, transparent) 1px, transparent 1px);
+  background-size: calc(100% / var(--ut-ribbon-hours, 24)) 100%;
+}
+.chronicle-usage .ut-ribbon.is-zoomed { background-image: none; }
+.chronicle-usage .ut-ribbon-ticks { margin-top: 5px; }
+.chronicle-usage .ut-swatch { width: .82em; height: .82em; border-radius: 2.5px; }
+.chronicle-usage .ut-legend { gap: 6px 13px; }
+.chronicle-usage .ut-legend-item span:last-child { max-width: 11em; }
+.chronicle-usage .ut-timebar-foot { margin-top: 5px; }
+.chronicle-usage .ut-dots-share-value { color: var(--accent-strong); font-weight: 630; letter-spacing: -.025em; }
+.chronicle-usage .ut-dots-share-label { font-size: .9em; }
+.chronicle-usage .ut-grid { column-gap: 0; row-gap: 0; }
+.chronicle-usage .ut-hours.is-open > .ut-card-head { margin-bottom: 20px; }
+.chronicle-usage .ut-gridline { border-color: var(--ins-line); border-top-style: dashed; }
+.chronicle-usage .ut-hour-plot { border-color: var(--ins-line); }
+.chronicle-usage .ut-hour-chart { column-gap: 10px; }
+.chronicle-usage .ut-hour-columns, .chronicle-usage .ut-hour-x { gap: 3px; }
+.chronicle-usage .ut-hour-stack { width: min(86%, 24px); }
+.chronicle-usage .ut-hour-piece { box-shadow: 0 -1px 0 var(--ut-surface); }
+.chronicle-usage .ut-hour-piece:last-child { border-radius: 3px 3px 0 0; }
+.chronicle-usage .ut-hour-piece:first-child { box-shadow: none; }
+.chronicle-usage .ut-hour-x { padding-top: 2px; }
+.chronicle-usage .ut-app-list { gap: 0; }
+.chronicle-usage .ut-app { border-radius: 8px; gap: 3px; padding: 6px 8px; }
+.chronicle-usage .ut-app-top { flex-wrap: wrap; row-gap: 4px; }
+.chronicle-usage .ut-app-name { flex: 1 1 min(7.5em, 100%); }
+.chronicle-usage .ut-app-track { height: 4px; border-radius: 2px; }
+.chronicle-usage .ut-app-fill { border-radius: 2px; }
+.chronicle-usage .ut-app-value {
+  font-size: .94em; gap: 12px; font-weight: 550;
+  min-width: 0; max-width: 100%; margin-left: auto; white-space: normal;
+}
+.chronicle-usage .ut-app-share { font-size: .92em; font-weight: 470; }
+.chronicle-usage .ut-app-label { font-weight: 520; }
+.chronicle-usage .ut-apps-more { margin: 4px 0 0 4px; }
+.chronicle-usage .ut-entry { border-radius: 8px; }
+.chronicle-usage .ut-entry-time strong { font-weight: 600; }
+.chronicle-usage .ut-entry-rail { width: 3px; }
+.chronicle-usage .ut-period { letter-spacing: .035em; color: var(--accent-strong); }
+.chronicle-usage .ut-footnote { margin-top: 4px; }
+.chronicle-usage :is(.ut-search, .ut-select) {
+  border-radius: var(--ui-control, 9px); background: var(--ins-inset);
+  color: var(--ink); border-color: transparent;
+}
+.chronicle-usage .ut-search:focus { background: var(--ui-card, var(--surface)); border-color: var(--accent); }
+@container (min-width: 721px) {
+  html[data-app-theme] :is(#usageWorkspace, #mobileUsageContent) .ut-grid > .ut-apps {
+    padding-left: 20px; border-left: 1px solid var(--ins-line);
+  }
+  html[data-app-theme] :is(#usageWorkspace, #mobileUsageContent) .ut-grid > .ut-hours { padding-right: 20px; }
+}
+@container (max-width: 720px) {
+  html[data-app-theme] :is(#usageWorkspace, #mobileUsageContent) .ut-grid > .ut-apps {
+    border-top: 1px solid var(--ins-line);
+  }
+  .chronicle-usage .ut-summary.is-open { gap: 9px; }
+  .chronicle-usage .ut-summary.is-open .ut-week { width: 100%; justify-self: center; }
+  #mobileUsageContent .ut-summary.is-open .ut-week { width: calc(100% - 12px); }
+  .chronicle-usage .ut-hero { gap: 4px; }
+  .chronicle-usage .ut-ribbon-wrap { margin-top: 3px; }
+  .chronicle-usage .ut-app { padding-inline: 0; }
+  .chronicle-usage .ut-dots-share { gap: 4px; }
+  .chronicle-usage .ut-hour-columns, .chronicle-usage .ut-hour-x { gap: 2px; }
+  .chronicle-usage .ut-hour-stack { width: 100%; }
+}
+@container (max-width: 520px) {
+  .chronicle-usage .ut-toolbar { gap: 8px; padding-bottom: 10px; }
+  .chronicle-usage .ut-toolbar > .ut-status { margin-left: 3px; }
+  .chronicle-usage .ut-device { padding-inline: 8px; }
+  body .chronicle-usage .ut-hero-value { max-width: 100%; font-size: min(3em, 16cqi); }
+  .chronicle-usage .ut-week-label { font-size: min(.76em, 12px, 3.55cqi); }
+  .chronicle-usage .ut-dots.is-open > :is(.ut-dot-grid, .ut-dot-axis) { margin-inline: 0; }
+  .chronicle-usage .ut-dots .ut-dots-side { margin-top: 10px; }
+  .chronicle-usage .ut-detail-nav { gap: 0; }
+  .chronicle-usage .ut-detail-head { gap: 4px; }
+  .chronicle-usage .ut-detail-head .ut-chip { font-size: min(.92em, 15px); }
+  .chronicle-usage .ut-detail-head .ut-detail-title { font-size: min(1em, 16px); }
+  .chronicle-usage .ut-legend { gap: 5px 10px; }
+  .chronicle-usage .ut-legend-item { gap: 4px; }
+  .chronicle-usage .ut-timebar-foot { margin-top: 2px; }
+  .chronicle-usage .ut-app-value { gap: 6px; }
+  .chronicle-usage .ut-entry { grid-template-columns: minmax(42px,2.75em) 10px minmax(0,1fr); }
+  .chronicle-usage .ut-entry-head { flex-wrap: wrap; }
+  .chronicle-usage .ut-entry-title { flex-basis: min(6em,100%); }
+  .chronicle-usage .ut-entry-duration { margin-left: auto; }
+  .chronicle-usage .ut-search, .chronicle-usage .ut-select { max-width: 100%; }
+}
+@media (hover: none) {
+  .chronicle-usage :is(.ut-refresh, .ut-step, .ut-mode-button, .ut-device) { min-height: 40px; min-width: 40px; }
+}
+/* 默认桌面工作面只有约 620px 高，首屏留出每小时图的横轴与标签。 */
+@media (min-width: 880px) {
+  html[data-app-theme] #usageWorkspace { padding-top: 12px; }
+  #usageWorkspace .ut-toolbar { padding-bottom: 10px; }
+  html[data-app-theme] #usageWorkspace .ut-card.is-open { padding-block: 13px; }
+  #usageWorkspace .ut-summary .ut-ribbon-wrap { margin-top: 6px; }
+  #usageWorkspace .ut-app { padding-block: 5px; gap: 2px; }
+}
+
+/* 同一种分段选择用于设备、查看方式和回顾日期。不挤占手机上前后翻页的点击范围。 */
+:is(#reviewWorkspace, #paneReview, .chronicle-usage) :is(.review-range, .ut-devices, .ut-mode) {
+  background: var(--ins-inset);
+  border: 0; border-radius: 10px; padding: 3px; gap: 2px;
+}
+:is(#reviewWorkspace, #paneReview, .chronicle-usage) :is(.review-range-option, .ut-device, .ut-mode-button) {
+  font-weight: 510; color: var(--ins-muted); border: 0; border-radius: 7px;
+  transition: color var(--ui-speed), background-color var(--ui-speed);
+}
+:is(#reviewWorkspace, #paneReview, .chronicle-usage) :is(.review-range-option, .ut-device, .ut-mode-button)[aria-pressed=true] {
+  background: var(--ui-card, var(--surface)); color: var(--accent-strong);
+  font-weight: 640; box-shadow: 0 1px 3px #132d2814, 0 0 0 .5px #132d2808;
+}
+
+/* 回顾。两组统计读数分别标注时间和统计范围，按天的正文与来源对齐。 */
+:is(#reviewWorkspace, #mobileReviewContent) {
+  --review-size: var(--chronicle-review-font-size, 15px);
+  container-type: inline-size;
+}
+html[data-app-theme] #reviewWorkspace { gap: 16px; }
+:is(#reviewWorkspace, #paneReview) .review-header { gap: 10px; }
+:is(#reviewWorkspace, #paneReview) .review-range-option {
+  font-size: clamp(12px, calc(var(--review-size) - 2px), 16px);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) button.review-write {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+  border-radius: var(--ui-control); padding: 0 14px; border: 0;
+  min-height: 36px; font-size: clamp(13px, calc(var(--review-size) - 2px), 16px);
+  font-weight: 580; color: var(--on-accent); background: var(--accent);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) button.review-write:hover { background: var(--accent-strong); }
+:is(#reviewWorkspace, #paneReview) .review-symbol { display: inline-block; flex: none; width: 1.2em; height: 1.2em; }
+:is(#reviewWorkspace, #paneReview) .review-cards {
+  grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0;
+  border-radius: var(--ui-radius); padding: 0; overflow:hidden;
+  background: var(--ins-inset); color: var(--ink);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  gap: 3px 8px; align-items: center;
+  min-width: 0; padding: 15px clamp(12px,1.7cqi,24px); border: none;
+  border-radius: 0; background: transparent; text-align: left; cursor: pointer;
+  font: inherit; transition: background-color var(--ui-speed);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card:is(:hover,:focus-visible) { background: var(--ins-hover); }
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card + .review-card {
+  border-left: 1px solid var(--ins-line);
+}
+:is(#reviewWorkspace, #paneReview) .review-card:nth-child(2) { --stat-accent: var(--ins-blue); }
+:is(#reviewWorkspace, #paneReview) .review-card:nth-child(3) { --stat-accent: var(--ins-leaf); }
+:is(#reviewWorkspace, #paneReview) .review-card:nth-child(4) { --stat-accent: var(--ins-amber); }
+:is(#reviewWorkspace, #paneReview) .review-card > span { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card-label {
+  display: flex; align-items:center; gap: 6px; grid-column: 1 / -1;
+  font-weight: 570; line-height: 1.4; color: var(--ins-muted); text-wrap: balance;
+}
+:is(#reviewWorkspace,#paneReview) .review-card-label .review-symbol { color: var(--stat-accent,var(--accent)); }
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card-value {
+  font-size: calc(var(--review-size) * 1.7); line-height: 1.18;
+  color: var(--ink); letter-spacing: -.035em; font-weight: 640; margin: 0;
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card-note {
+  font-size: max(11px, calc(var(--review-size) - 3px)); line-height: 1.4;
+  color: var(--ink-soft); font-weight: 440; margin: 0;
+}
+/* 图与左侧数字使用同一份数据，触摸与按键都交给整卡，不嵌套按钮。 */
+:is(#reviewWorkspace,#paneReview) .review-card-number { display:flex;align-items:baseline;gap:6px;flex-wrap:wrap; }
+.review-card-number .review-total {font-size:13px;color:var(--ins-muted);font-weight:480;white-space:nowrap}
+:is(#reviewWorkspace,#paneReview) .review-card :is(.review-chart,.review-ring) {
+  grid-column:2; grid-row:1 / 4; justify-self:end; align-self:center;
+  color:var(--stat-accent,var(--accent)); min-width:0; position:relative;
+}
+html[data-app-theme] :is(#reviewWorkspace,#paneReview) .review-card-label {grid-column:1}
+.review-chart { display:grid;gap:6px;width:clamp(96px,10.6cqi,150px);padding-top:4px; }
+.review-bars { display:flex;align-items:stretch;height:34px;width:100%;justify-content:space-evenly; }
+.review-bar { flex:1;display:flex;align-items:flex-end;justify-content:center;min-width:0; }
+.review-bar::before {
+  content:""; width:min(9px,68%);height:max(3px,var(--bar-height));display:block;
+  background:currentColor;border-radius:2px;
+}
+.review-bar[data-count="0"]::before {height:3px;opacity:.24}
+.review-chart-axis, .review-chart-readout{
+  display:flex;align-items:center;justify-content:space-between;
+  font:500 11px/1.35 var(--ui-type);font-variant-numeric:tabular-nums;color:var(--ins-muted);white-space:nowrap;
+}
+.review-chart-readout {display:none}
+.review-ring{display:grid;place-items:center;width:clamp(50px,4.7cqi,64px);aspect-ratio:1}
+.review-ring svg,.review-percent{grid-area:1/1}
+.review-ring svg{width:100%;height:auto;display:block}
+.review-percent{font-size:clamp(12px,1.12cqi,15px);letter-spacing:-.035em;font-weight:640;line-height:1;color:var(--ink)}
+@media(hover:hover){
+  .review-chart.is-inspecting .review-chart-axis {visibility:hidden}
+  .review-chart.is-inspecting .review-chart-readout{
+    display:block;position:absolute;bottom:0;right:0;color:var(--ink);font-weight:570;
+  }
+  .review-chart.is-inspecting .review-bar:not(:hover){opacity:.48}
+  .review-chart.is-inspecting .review-bar:hover::before{opacity:1}
+}
+@container (max-width: 1040px) {
+  html[data-app-theme] :is(#reviewWorkspace,#paneReview) .review-card-label {grid-column:1/-1}
+  :is(#reviewWorkspace,#paneReview) .review-card :is(.review-chart,.review-ring) {grid-row:2 / 4}
+  .review-chart {width:clamp(76px,12.5cqi,122px);gap:4px}
+  .review-bars {height:29px}
+  .review-ring {width:48px}
+}
+@container (max-width: 845px) {
+  .review-chart-axis .review-unit, .review-card-number .review-total {display:none}
+  .review-chart.is-inspecting .review-chart-readout {max-width:100%;text-overflow:ellipsis;overflow:hidden}
+}
+:is(#reviewWorkspace, #paneReview) .review-day {
+  --day-column: clamp(145px,17cqi,215px);
+  position: relative; display: grid; grid-template-columns: var(--day-column) minmax(0,1fr);
+  padding: 14px 0; margin: 0;
+}
+:is(#reviewWorkspace, #paneReview) .review-day:first-child { padding-top: 2px; }
+:is(#reviewWorkspace, #paneReview) .review-day + .review-day { border-top: 1px solid var(--ins-line); }
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-day-heading {
+  position: sticky; top: 0; display: flex; flex-direction: column;
+  gap: 4px; align-items: start; align-self: start; padding: 12px 8px 8px 0;
+  grid-column: 1; grid-row: 1;
+  background: var(--ins-paper); color: var(--ink);
+  font-size: var(--review-size); font-weight: 610; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+:is(#reviewWorkspace, #paneReview) .review-day-relative {
+  font-weight: 560; font-size: max(11px, calc(var(--review-size) - 2px)); color: var(--accent);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) button.review-entry {
+  grid-column: 2; position: relative;
+  min-width: 0; min-height: 44px; padding: 11px 14px;
+  color: var(--ink); background: transparent;
+  border-radius: 10px; border: 0; transform: none;
+  transition: background-color var(--ui-speed);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) button.review-entry:hover { background: var(--ins-hover); }
+:is(#reviewWorkspace, #paneReview) .review-entry-title {
+  flex-direction: row-reverse; align-items: baseline; justify-content: space-between;
+  gap: 12px; font-weight: 600; line-height: 1.5;
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-entry-type {
+  display: inline-flex; align-items: center; gap: .4em;
+  max-width: 36%; font-size: clamp(11.5px, calc(var(--review-size) - 2px), 16px);
+  font-weight: 530; line-height: 1.5; background: transparent;
+  color: var(--accent-strong); padding: 0; border-radius: 0;
+  overflow-wrap: anywhere; white-space: normal;
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) [data-kind=calendar] .review-entry-type {
+  color: var(--ins-blue);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) [data-kind=event] .review-entry-type {
+  color: var(--ins-amber);
+}
+html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-entry-summary {
+  max-width: 72ch; margin-top: 4px;
+  color: var(--ins-muted); font-size: max(12px, calc(var(--review-size) - 1px)); line-height: 1.64;
+}
+:is(#reviewWorkspace, #paneReview) .review-empty { padding-block: clamp(42px,10vh,120px); color: var(--ink-soft); }
+
+/* 回顾中的年度统计和日记中的同一组数据使用同一套标尺。 */
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-stat-cards {
+  gap: 0; border-radius: var(--ui-radius); background: var(--ui-inset);
+  padding: 15px 0; color: var(--ink);
+}
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-stat-card {
+  min-width: 0; border-radius: 0; background: transparent;
+  border: 0; padding: 0 clamp(10px,1.5vw,20px); overflow-wrap: anywhere;
+}
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-stat-card + .journal-stat-card { border-left: 1px solid var(--ui-border); }
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-stat-card strong { color: var(--ink); letter-spacing: -.02em; }
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-stat-card span { color: var(--ink-soft); }
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-month-bars {
+  position: relative; padding: 0 2px; gap: 2px;
+  background: repeating-linear-gradient(to top, var(--ui-border) 0 1px, transparent 1px 40px) left 0 bottom 20px / 100% 121px no-repeat;
+}
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-month-column {
+  font-size: 11px; font-variant-numeric: tabular-nums; line-height: 1.3;
+  color: var(--ink-soft); gap: 6px;
+}
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-month-column small { font-size: 1em; color: var(--ink); font-weight: 580; }
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-month-bar {
+  border-radius: 4px 4px 0 0; background: var(--accent); width: 64%; max-width: 38px;
+}
+html[data-app-theme] :is(#mobileExplorerHost, .journal-explorer) .journal-month-column small:empty + .journal-month-bar { background: var(--ui-border); }
+
+/* 手机和折叠屏：一个页面滚动，避免统计与时间线各自滚动。 */
+html[data-app-theme] #mobileReviewContent { padding: 14px; }
+html[data-app-theme] #mobileUsageContent.chronicle-usage { padding: 10px 14px 4px; gap: 0; }
+html[data-app-theme] #mobileUsageContent .ut-card.is-open { padding-block: 14px; }
+#paneReview .journal-review-tabs { gap: 10px; margin-bottom: 12px; }
+html[data-app-theme] #paneReview .journal-review-tabs :is(select, button) {
+  min-height: 40px; border-radius: var(--ui-control);
+  font-size: clamp(13px, var(--review-size), 16px); color: var(--ink); border-color: var(--ins-line);
+}
+html[data-app-theme] #paneReview .journal-review-tabs button {
+  background: var(--ins-inset); border-color: transparent;
+}
+html[data-app-theme] #paneReview .review-header { margin-bottom: 12px; gap: 8px; }
+html[data-app-theme] #paneReview button.review-write { min-height: 42px; padding-inline: 12px; }
+#paneReview .review-cards { margin-bottom: 12px; }
+#paneReview .journal-calendar-recap { border-color: var(--ins-line); border-radius: var(--ui-control); }
+@container (max-width: 640px) {
+  :is(#reviewWorkspace, #paneReview) .review-cards { grid-template-columns: repeat(2,minmax(0,1fr));gap:0; }
+  html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card:nth-child(3) { border-left: 0; }
+  html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card:nth-child(n+3) { border-top: 1px solid var(--ins-line); }
+  html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-card { gap: 3px 6px; padding: 12px; }
+  .review-chart {width:clamp(70px,23cqi,128px)}
+  :is(#reviewWorkspace, #paneReview) .review-day { display: block; padding-block: 8px; }
+  html[data-app-theme] :is(#reviewWorkspace, #paneReview) .review-day-heading {
+    position: static; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+    padding-block: 5px; background: transparent;
+  }
+  html[data-app-theme] :is(#reviewWorkspace, #paneReview) button.review-entry { padding: 8px 0; }
+  :is(#reviewWorkspace, #paneReview) .review-entry-title { gap: 7px; }
+  :is(#reviewWorkspace, #paneReview) .review-entry-type .review-symbol { width: 1.08em; height: 1.08em; }
+}
+@container (max-width: 365px) {
+  .review-chart {width:66px}
+  .review-chart-axis{font-size:10px}
+  .review-ring {width:44px}
+  #paneReview .review-range { flex: 1 1 190px; }
+  #paneReview .review-range-option { font-size: 12px; padding-inline: 1px; }
+  html[data-app-theme] #paneReview button.review-write { padding-inline: 9px; }
+  :lang(en) #paneReview .review-write .review-symbol { display: none; }
+}
+@container (max-width: 320px) {
+  .chronicle-usage .ut-datebar { font-size: min(1em,14px); }
+  .chronicle-usage .ut-date-main { font-size: 1.04em; }
+  .chronicle-usage .ut-date-button { padding-inline: 4px; }
+  .chronicle-usage .ut-date-text { gap: 5px; }
+  .chronicle-usage .ut-detail-head .ut-fold-toggle { gap: 4px; }
+  html[data-app-theme] #paneReview .journal-review-tabs :is(select, button) { font-size: 13px; padding-inline: 8px; }
+  html[data-app-theme] #paneReview button.review-write { font-size: 13px; padding-inline: 6px; }
+  html[data-app-theme] #paneReview .review-entry-type { max-width: 40%; }
+}
+
+/* 统计详情在顶层显示，独立滚动，关闭后保留原回顾页位置。 */
+dialog.review-detail {
+  --detail-padding: clamp(16px,4vw,26px);
+  --detail-font: var(--chronicle-review-font-size,15px);
+  box-sizing:border-box; width:min(610px,calc(100vw - 28px)); max-width:none;
+  max-height:min(760px,86vh); max-height:min(760px,86dvh);
+  margin:auto; padding:0; overflow:hidden; border:1px solid var(--ui-border);
+  border-radius:18px; background:var(--ui-panel); color:var(--ink);
+  box-shadow:var(--ui-pop-shadow); font-family:var(--ui-type); font-variant-numeric:tabular-nums;
+}
+dialog.review-detail[open] { display:flex;flex-direction:column; }
+.review-detail-header {
+  flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:4px 12px; padding:16px var(--detail-padding) 18px; border-bottom:1px solid var(--ui-border);
+}
+.review-detail-title { display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:clamp(18px,calc(var(--detail-font) + 5px),24px);font-weight:650; }
+.review-detail-count { color:var(--accent-strong);font-size:.8em;font-weight:590; }
+.review-detail-caption { margin:0;grid-column:1/-1;color:var(--ink-soft);font-size:clamp(13px,calc(var(--detail-font) - 2px),16px);line-height:1.55; }
+.review-detail-proportion { margin:6px 0 0;grid-column:1/-1;color:var(--accent-strong);font-size:clamp(14px,var(--detail-font),18px);font-weight:600;line-height:1.45; }
+.review-detail-list { overflow:auto;overscroll-behavior:contain;padding:0 var(--detail-padding) 16px; }
+.review-detail-section { margin:0; }
+.review-detail-section h3 { position:sticky;top:0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;
+  margin:0; padding:16px 0 8px; background:var(--ui-panel);color:var(--ink-mid);font-size:clamp(13px,calc(var(--detail-font) - 1px),18px);font-weight:610;line-height:1.5; }
+.review-detail-section h3 span { font-size:.9em; font-weight:450; color:var(--ink-soft); }
+.review-detail-section+.review-detail-section { border-top:1px solid var(--ui-border);margin-top:8px; }
+html[data-app-theme] dialog.review-detail button {
+  border:0; background:none; color:var(--ink); font:inherit; border-radius:9px;cursor:pointer;
+}
+html[data-app-theme] dialog.review-detail button:is(:hover,:focus-visible) { background:var(--ui-hover); }
+html[data-app-theme] dialog.review-detail button:focus-visible { outline:2px solid var(--accent);outline-offset:-2px; }
+dialog.review-detail .review-detail-close { display:grid;place-items:center;margin-right:-8px;width:40px;height:40px; }
+.review-detail-close .review-symbol { width:20px;height:20px; }
+.review-detail-row {
+  display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,max-content) auto;
+  align-items:center; justify-items:start; gap:10px; text-align:start; min-height:46px;
+  padding:10px 8px; width:calc(100% + 16px);margin-inline:-8px;scroll-margin-block-start:52px;
+}
+.review-detail-row .review-symbol:first-child { color:var(--accent);width:18px;height:18px; }
+.review-detail-row[data-kind=calendar] .review-symbol:first-child { color:var(--theme-blue-accent,#588bd1); }
+.review-detail-row .review-symbol:last-child { color:var(--ink-soft); }
+.review-detail-text { min-width:0;line-height:1.5;font-size:var(--detail-font);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden; }
+.review-detail-type { font-size:clamp(12px,calc(var(--detail-font) - 2px),16px);color:var(--ink-soft);max-width:min(126px,24vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.review-detail-empty { margin:0;padding:48px 16px;color:var(--ink-soft);text-align:center; }
+html[data-app-theme] dialog.review-detail button.review-detail-more { display:block;margin:8px auto 0;padding:10px 18px;color:var(--accent-strong);font-size:14px; }
+@media(hover:none){
+  dialog.review-detail { box-shadow:none; }
+  .review-detail-row { min-height:50px; gap:7px; }
+}
